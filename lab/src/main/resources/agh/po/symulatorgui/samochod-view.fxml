@@ -15,7 +15,9 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<BorderPane fx:controller="agh.po.symulatorgui.SamochodController"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml">
 
     <!-- LEWA STRONA: zwijane panele z czesciami samochodu -->
     <left>
@@ -38,8 +40,8 @@
                             <TextField fx:id="stanTextField" editable="false" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
                         </GridPane>
                         <HBox spacing="8">
-                            <Button fx:id="wlaczButton" text="Włącz"/>
-                            <Button fx:id="wylaczButton" text="Wyłącz"/>
+                            <Button fx:id="wlaczButton" text="Włącz" onAction="#onWlaczButton"/>
+                            <Button fx:id="wylaczButton" text="Wyłącz" onAction="#onWylaczButton"/>
                         </HBox>
                     </VBox>
                 </TitledPane>
@@ -58,8 +60,8 @@
                             <TextField fx:id="biegTextField" editable="false" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
                         </GridPane>
                         <HBox spacing="8">
-                            <Button fx:id="zwiekszBiegButton" text="Zwiększ bieg"/>
-                            <Button fx:id="zmniejszBiegButton" text="Zmniejsz bieg"/>
+                            <Button fx:id="zwiekszBiegButton" text="Zwiększ bieg" onAction="#onZwiekszBiegButton"/>
+                            <Button fx:id="zmniejszBiegButton" text="Zmniejsz bieg" onAction="#onZmniejszBiegButton"/>
                         </HBox>
                     </VBox>
                 </TitledPane>
@@ -78,8 +80,8 @@
                             <TextField fx:id="obrotyTextField" editable="false" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
                         </GridPane>
                         <HBox spacing="8">
-                            <Button fx:id="dodajGazuButton" text="Dodaj gazu"/>
-                            <Button fx:id="ujmijGazuButton" text="Ujmij gazu"/>
+                            <Button fx:id="dodajGazuButton" text="Dodaj gazu" onAction="#onDodajGazuButton"/>
+                            <Button fx:id="zmnieGazuButton" text="Zmniejsz gazu" onAction="#onZmniejszGazButton"/>
                         </HBox>
                     </VBox>
                 </TitledPane>
@@ -98,8 +100,8 @@
                             <TextField fx:id="sprzegloStanTextField" editable="false" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
                         </GridPane>
                         <HBox spacing="8">
-                            <Button fx:id="wcisnijButton" text="Wciśnij"/>
-                            <Button fx:id="zwolnijButton" text="Zwolnij"/>
+                            <Button fx:id="wcisnijButton" text="Wciśnij" onAction="#onWcisnijButton"/>
+                            <Button fx:id="zwolnijButton" text="Zwolnij" onAction="#onZwolnijButton"/>
                         </HBox>
                     </VBox>
                 </TitledPane>
@@ -127,5 +129,4 @@
             </Pane>
         </VBox>
     </center>
-
-</BorderPane>
+        </BorderPane>
