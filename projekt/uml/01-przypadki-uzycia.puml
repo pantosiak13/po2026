@@ -1,38 +1,84 @@
 @startuml
+!pragma layout smetana
 left to right direction
+title DMP – przypadki użycia
 
-' TODO: zastąpcie "Użytkownik" właściwą nazwą aktora (np. Klient, Pracownik,
-' Administrator...) i dodajcie kolejnych aktorów, jeśli ich macie więcej.
-actor "Użytkownik" as User
+actor "Gość" as Guest
+actor "Kapitan drużyny" as Captain
+actor "Administrator" as Admin
 
-package "Nazwa waszej aplikacji" {
+Guest <|-- Captain
+Guest <|-- Admin
 
-    ' TODO: to są tylko przykładowe, generyczne przypadki użycia.
-    ' Zastąpcie je / dopiszcie własne, dopasowane do waszego tematu projektu.
-    usecase "Zaloguj się" as UC_Login
-    usecase "Przeglądaj dane" as UC_Browse
-    usecase "Dodaj nowy element" as UC_Add
-    usecase "Edytuj istniejący element" as UC_Edit
-    usecase "Usuń element" as UC_Delete
+rectangle "Aplikacja DMP" {
+  '  Gość (każdy, bez logowania)
+  usecase "Przeglądaj tabelę ligową" as UC1
+  usecase "Przeglądaj terminarz\ni wyniki kolejki" as UC2
+  usecase "Przeglądaj średnie\nindywidualne i drużynowe" as UC3
+  usecase "Przeglądaj profil\nzawodnika" as UC20
 
-    User --> UC_Login
-    User --> UC_Browse
-    User --> UC_Add
-    User --> UC_Edit
-    User --> UC_Delete
+  ' Wspólne
+  usecase "Zaloguj się" as UC4
 
-    ' Przykład relacji <<include>> — UC_Add zawsze wymaga bycia zalogowanym.
-    UC_Add .> UC_Login : <<include>>
-    UC_Edit .> UC_Login : <<include>>
-    UC_Delete .> UC_Login : <<include>>
+  ' Kapitan (i admin)
+  usecase "Wpisz skład drużyny" as UC5
+  usecase "Skopiuj skład\nz poprzedniej gry" as UC5a
+  usecase "Wpisz wyniki\nswojej drużyny" as UC6
+  usecase "Potwierdź wynik meczu" as UC7
+  usecase "Zgłoś sprzeciw do wyniku" as UC8
+
+  ' Administrator
+  usecase "Popraw dowolny wynik" as UC9
+  usecase "Rozstrzygnij spór" as UC11
+  usecase "Ustaw numerację\ni wygeneruj terminarz" as UC10
+  usecase "Zarządzaj sezonem, ligą,\ndrużynami i kolejkami" as UC12
+  usecase "Ustaw zasady punktacji" as UC13
+  usecase "Popraw dane zawodnika" as UC14
+  usecase "Scal duplikaty zawodników" as UC15
+  usecase "Nałóż karę lub korektę" as UC16
+  usecase "Oznacz nieobecność" as UC17
+  usecase "Załóż konto kapitana\nlub administratora" as UC18
 }
 
-' Wskazówki:
-' - left to right direction układa aktorów po lewej, przypadki po prawej
-'   (czytelniejsze przy więcej niż 1 aktorze).
-' - <<include>> = przypadek ZAWSZE wywołuje inny jako swoją część.
-' - <<extend>> = przypadek OPCJONALNIE rozszerza inny, tylko w pewnych warunkach.
-' - Grupujcie powiązane przypadki użycia w podpakiety (package "Nazwa grupy" { ... }),
-'   jeśli macie ich więcej niż 5-6 — tak jak w materiale z zajęć (system biblioteczny).
+' Gość- a przez dziedziczenie także kapitan i admin
+Guest --> UC1
+Guest --> UC2
+Guest --> UC3
+Guest --> UC20
+
+' Kapitan- wpisuje dane swojej drużyny, potwierdza wynik rywala
+Captain --> UC5
+Captain --> UC6
+Captain --> UC7
+
+' Administrator- wpisuje składy i wyniki, ale nie potwierdza meczów
+Admin --> UC5
+Admin --> UC6
+Admin --> UC9
+Admin --> UC11
+Admin --> UC10
+Admin --> UC12
+Admin --> UC13
+Admin --> UC14
+Admin --> UC15
+Admin --> UC16
+Admin --> UC17
+Admin --> UC18
+
+' Wpisywanie i potwierdzanie zawsze wymaga zalogowania
+UC5 ..> UC4 : <<include>>
+UC6 ..> UC4 : <<include>>
+UC7 ..> UC4 : <<include>>
+
+' Warianty opcjonalne
+UC5a ..> UC5 : <<extend>>
+UC8 ..> UC7 : <<extend>>
+
+note bottom of UC4
+  Wszystkie przypadki administratora
+  też wymagają zalogowania
+  (pominięte strzałki <<include>>,
+  żeby diagram był czytelny).
+end note
 
 @enduml
