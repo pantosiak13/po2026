@@ -1,0 +1,72 @@
+JAK PRZESYLAC ZMIANY - PATRYK I OLA
+===================================
+Komendy wpisujecie w terminalu w IntelliJ (View -> Tool Windows -> Terminal),
+w folderze repozytorium.
+
+Repo projektu:   https://github.com/pantosiak13/po2026  (fork Patryka)
+origin = repo Patryka (stad oboje pobieraja zmiany)
+ola    = fork Oli (tam Ola wysyla swoje galezie)
+
+
+-----------------------------------
+OLA
+-----------------------------------
+1. Przed rozpoczeciem pracy - pobierz najnowsza wersje:
+
+   git switch main
+   git pull origin main
+
+2. Nowa zmiana - nowa galaz (nazwa mowi, co robi):
+
+   git switch -c NAZWA_GALEZI
+
+3. Piszesz kod (praca praca i praca), potem:
+
+   git add .
+   git commit -m "KOMENTARZ"
+   git push -u ola NAZWA_GALEZI
+
+4. Pull request: otworz link, ktory pojawi sie w terminalu, i ustaw:
+   base repository: pantosiak13/po2026    base: main
+   head repository: Aleksandram123/po2026 compare: NAZWA_GALEZI
+   UWAGA: NIE AGH-IT/po2026 (to repo prowadzacego)!
+
+   Potem: Create pull request.
+
+
+-----------------------------------
+PATRYK
+-----------------------------------
+1. Przed rozpoczeciem pracy:
+
+   git switch main
+   git pull
+
+2. Nowa zmiana:
+
+   git switch -c etap1-terminarz
+
+3. Piszesz kod, potem:
+
+   git add .
+   git commit -m "Etap 1: terminarz"
+   git push -u origin etap1-terminarz
+
+4. Pull request: otworz link z terminala (base = Twoje repo, main)
+   -> Create pull request. Ola przeglada i daje znac.
+
+
+-----------------------------------
+UWAGI:
+-----------------------------------
+- Merge pull requestow robi Patryk na GitHubie
+  (Pull requests -> PR -> Merge pull request -> Confirm merge),
+  po przejrzeniu zmian.
+- Po kazdym merge oboje wracaja na main i pobieraja zmiany:
+    Ola:    git switch main  +  git pull origin main
+    Patryk: git switch main  +  git pull
+- Jedna galaz = jedna rzecz. Po merge zaczynacie nowa galaz od swiezego main.
+- Nie pracujcie oboje naraz w tym samym pliku - unikniecie konfliktow.
+- Nie wiesz, na jakiej jestes galezi i co zmieniles?  ->  git status
+- Opis commita zawsze w zwyklym cudzyslowie "..." (nie ,,...").
+- Projekt lezy w projekt/dmp - tam sa pom.xml i src.
