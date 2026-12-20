@@ -59,6 +59,10 @@ PATRYK
 -----------------------------------
 UWAGI:
 -----------------------------------
+Klasy Java: src/main/java/agh/po/dmp/, a w nim podpakiety, np. model, controller. Prawy klik na pakiet → New → Java Class.
+Strony HTML: src/main/resources/templates/
+Testy: src/test/java/agh/po/dmp/
+
 - Merge pull requestow robi Patryk na GitHubie
   (Pull requests -> PR -> Merge pull request -> Confirm merge),
   po przejrzeniu zmian.
