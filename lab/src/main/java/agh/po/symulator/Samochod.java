@@ -1,5 +1,6 @@
 package agh.po.symulator;
-
+import java.util.ArrayList;
+import java.util.List;
 public class Samochod
 {
     private static final double A = 0.01;   // V = A * obroty * przelozenie
@@ -12,6 +13,7 @@ public class Samochod
     private final Silnik silnik;
     private final SkrzyniaBiegow skrzynia;
     private final Pozycja aktualnaPozycja;
+    private final List<SamochodListener> listeners = new ArrayList<>();
 
 
     public Samochod(String nrRejest, String model, double predkoscMax, Silnik silnik, SkrzyniaBiegow skrzynia, Pozycja startowa)
@@ -38,6 +40,7 @@ public class Samochod
     {
         silnik.uruchom();
         stanWlaczenia = true;
+        notifyListeners();
     }
 
     public void wylacz()
@@ -63,6 +66,52 @@ public class Samochod
 
         silnik.zatrzymaj();
         stanWlaczenia = false;
+        notifyListeners();
+    }
+    public void addListener(SamochodListener l) { listeners.add(l); }
+    public void removeListener(SamochodListener l) { listeners.remove(l); }
+
+    private void notifyListeners()
+    {
+        for (SamochodListener l : listeners)
+        {
+            l.update();
+        }
+    }
+    public void zwiekszBieg() throws Exception
+    {
+        skrzynia.zwiekszBieg();
+        notifyListeners();
+    }
+
+    public void zmniejszBieg() throws Exception
+    {
+        skrzynia.zmniejszBieg();
+        notifyListeners();
+    }
+
+    public void dodajGazu()
+    {
+        silnik.zwiekszObroty500();
+        notifyListeners();
+    }
+
+    public void ujmijGazu()
+    {
+        silnik.zmniejszObroty500();
+        notifyListeners();
+    }
+
+    public void wcisnijSprzeglo()
+    {
+        skrzynia.getSprzeglo().wcisnij();
+        notifyListeners();
+    }
+
+    public void zwolnijSprzeglo()
+    {
+        skrzynia.getSprzeglo().zwolnij();
+        notifyListeners();
     }
 
     public boolean jedzDo(Pozycja cel)
