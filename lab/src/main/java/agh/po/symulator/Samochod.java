@@ -97,9 +97,6 @@ public class Samochod
     @Override
     public String toString()
     {
-        return model + " [" + nrRejest + "] pozycja=" + aktualnaPozycja
-                + ", bieg=" + skrzynia.getAktBieg()
-                + ", obroty=" + silnik.getObroty()
-                + ", V=" + getAktPredkosc();
+        return model + " (" + nrRejest + ")";
     }
 }

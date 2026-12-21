@@ -11,14 +11,16 @@ import agh.po.symulator.Silnik;
 import agh.po.symulator.SkrzyniaBiegow;
 import agh.po.symulator.Sprzeglo;
 import agh.po.symulator.Komponent;
+import javafx.scene.control.Alert;import agh.po.symulator.Pozycja;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
+import java.util.List;
 
 public class SamochodController
 {
-    // ppodstawa
-    private Samochod samochod = new Samochod("KR 12345", "Fiat", 120,
-            new Silnik("V8", 200, 5000, 6000),
-            new SkrzyniaBiegow("ZF", 50, 3000, 5,
-                    new Sprzeglo("Sachs", 10, 800)));
+    private Samochod samochod;
+    private ObservableList<Samochod> samochody = FXCollections.observableArrayList();
     @FXML private TextField modelTextField;
     @FXML private TextField nrRejestTextField;
     @FXML private TextField wagaTextField;
@@ -79,7 +81,7 @@ public class SamochodController
         }
         catch (Exception e)
         {
-            System.out.println("Blad: " + e.getMessage());
+            pokazBlad(e.getMessage());
         }
         refresh(); 
     }
@@ -93,7 +95,7 @@ public class SamochodController
         }
         catch (Exception e)
         {
-            System.out.println("Blad: " + e.getMessage());
+            pokazBlad(e.getMessage());
         }
         refresh(); 
     }
@@ -129,15 +131,67 @@ public class SamochodController
         samochod.getSkrzynia().getSprzeglo().zwolnij();
         refresh(); 
     }
+
+    @FXML
+    private void onUsunButton()
+    {
+        if (samochod == null)          // nie ma czego usuwac
+        {
+            return;
+        }
+
+        samochody.remove(samochod);
+
+        if (samochody.isEmpty())       // usunelismy ostatni
+        {
+            samochod = null;
+        }
+        else
+        {
+            carComboBox.getSelectionModel().selectFirst();
+            samochod = carComboBox.getSelectionModel().getSelectedItem();
+        }
+        refresh();
+    }
     private void pokazKomponent(Komponent k, TextField nazwa, TextField cena, TextField waga)
     {
         nazwa.setText(k.getNazwa());
         cena.setText(String.valueOf(k.getCena()));
         waga.setText(String.valueOf(k.getWaga()));
     }
+    private void pokazBlad(String wiadomosc)
+    {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Błąd");
+        alert.setHeaderText(null);
+        alert.setContentText(wiadomosc);
+        alert.showAndWait();
+    }
 
     private void refresh()
     {
+        boolean brak = (samochod == null);
+
+        for (Button b : List.of(wlaczButton, wylaczButton, zwiekszBiegButton, zmniejszBiegButton,
+                dodajGazuButton, ZmniejszGazButton, wcisnijButton, zwolnijButton, usunButton))
+        {
+            b.setDisable(brak);
+        }
+
+        if (brak)
+        {
+            for (TextField t : List.of(modelTextField, nrRejestTextField, wagaTextField, predkoscTextField,
+                    stanTextField, skrzyniaNazwaTextField, skrzyniaCenaTextField, skrzyniaWagaTextField,
+                    biegTextField, silnikNazwaTextField, silnikCenaTextField, silnikWagaTextField,
+                    obrotyTextField, sprzegloNazwaTextField, sprzegloCenaTextField, sprzegloWagaTextField,
+                    sprzegloStanTextField))
+            {
+                t.setText("");
+            }
+            carImageView.setVisible(false);
+            return;
+        }
+        carImageView.setVisible(true);
         modelTextField.setText(samochod.getModel());
         nrRejestTextField.setText(samochod.getNrRejest());
         wagaTextField.setText(String.valueOf(samochod.getWaga()));
@@ -159,6 +213,33 @@ public class SamochodController
     @FXML
     public void initialize()
     {
+        // samochodziki
+        samochody.add(new Samochod("KR 12345", "Fiat", 120,
+                new Silnik("V8", 200, 5000, 6000),
+                new SkrzyniaBiegow("ZF", 50, 3000, 5, new Sprzeglo("Sachs", 10, 800)),
+                new Pozycja(0, 0)));
+
+        samochody.add(new Samochod("KR 67890", "Audi", 200,
+                new Silnik("V6", 180, 8000, 7000),
+                new SkrzyniaBiegow("Tiptronic", 60, 4000, 6, new Sprzeglo("Valeo", 12, 900)),
+                new Pozycja(200, 100)));
+
+        samochody.add(new Samochod("KR 55555", "BMW", 250,
+                new Silnik("R6", 190, 9000, 7500),
+                new SkrzyniaBiegow("Getrag", 55, 4500, 6, new Sprzeglo("LuK", 11, 850)),
+                new Pozycja(400, 250)));
+
+        // lista -> ComboBox, wybieramy pierwszy
+        carComboBox.setItems(samochody);
+        carComboBox.getSelectionModel().selectFirst();
+        samochod = carComboBox.getSelectionModel().getSelectedItem();
+
+        // wybor innego samochodu z listy -> zmieniamy aktywny i odswiezamy okno
+        carComboBox.setOnAction(event ->
+        {
+            samochod = carComboBox.getSelectionModel().getSelectedItem();
+            refresh();
+        });
         refresh();
     }
 }

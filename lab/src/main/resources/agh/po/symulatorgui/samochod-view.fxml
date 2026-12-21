@@ -81,7 +81,7 @@
                         </GridPane>
                         <HBox spacing="8">
                             <Button fx:id="dodajGazuButton" text="Dodaj gazu" onAction="#onDodajGazuButton"/>
-                            <Button fx:id="zmnieGazuButton" text="Zmniejsz gazu" onAction="#onZmniejszGazButton"/>
+                            <Button fx:id="ZmniejszGazButton" text="Zmniejsz gazu" onAction="#onZmniejszGazButton"/>
                         </HBox>
                     </VBox>
                 </TitledPane>
@@ -118,7 +118,7 @@
                 <Label text="Samochód:"/>
                 <ComboBox fx:id="carComboBox" prefWidth="180"/>
                 <Button fx:id="dodajNowyButton" text="Dodaj nowy"/>
-                <Button fx:id="usunButton" text="Usuń"/>
+                <Button fx:id="usunButton" text="Usuń" onAction="#onUsunButton"/>
             </HBox>
 
             <!-- Pane: dzieci ustawiamy wspolrzednymi (layoutX, layoutY) - pod jezdzenie autem -->
