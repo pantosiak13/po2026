@@ -36,7 +36,7 @@ public class SkrzyniaBiegow extends Komponent // -1 wsteczny 0 luz
         aktualnePrzelozenie = aktualnyBieg * przelozenieStale;
     }
 
-    public void zwiekszBieg()
+    public void zwiekszBieg() throws Exception
     {
         sprawdzSprzeglo();
         if (aktualnyBieg < iloscBiegow)
@@ -46,7 +46,7 @@ public class SkrzyniaBiegow extends Komponent // -1 wsteczny 0 luz
         }
     }
 
-    public void zmniejszBieg()
+    public void zmniejszBieg() throws Exception
     {
         sprawdzSprzeglo();
         if (aktualnyBieg > wsteczny)
@@ -56,11 +56,11 @@ public class SkrzyniaBiegow extends Komponent // -1 wsteczny 0 luz
         }
     }
 
-    private void sprawdzSprzeglo()
+    private void sprawdzSprzeglo() throws Exception
     {
         if (!podlaczoneSprzeglo.isWcisniete())
         {
-            throw new IllegalStateException("Wcisnij sprzeglo!!!");
+            throw new Exception("Wcisnij sprzeglo!!!");
         }
     }
 

@@ -44,13 +44,20 @@ public class Samochod
     {
         Sprzeglo sprzegloAuta = skrzynia.getSprzeglo();
         sprzegloAuta.wcisnij();
-        while (skrzynia.getAktBieg() > SkrzyniaBiegow.luz)   // z biegu do przodu -> w dol do luzu
+        try
         {
-            skrzynia.zmniejszBieg();
+            while (skrzynia.getAktBieg() > SkrzyniaBiegow.luz)
+            {
+                skrzynia.zmniejszBieg();
+            }
+            while (skrzynia.getAktBieg() < SkrzyniaBiegow.luz)
+            {
+                skrzynia.zwiekszBieg();
+            }
         }
-        while (skrzynia.getAktBieg() < SkrzyniaBiegow.luz)   // ze wstecznego -> w gore do luzu
+        catch (Exception e)
         {
-            skrzynia.zwiekszBieg();
+            System.out.println("Blad przy wylaczaniu: " + e.getMessage());
         }
         sprzegloAuta.zwolnij();
 

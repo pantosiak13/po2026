@@ -5,8 +5,8 @@ import static org.junit.Assert.*;
 
 public class SkrzyniaBiegowTest
 {
-    @Test(expected = IllegalStateException.class)
-    public void zmianaBieguBezSprzeglaRzucaWyjatek()
+    @Test(expected = Exception.class)
+    public void zmianaBieguBezSprzeglaRzucaWyjatek() throws Exception
     {
         Sprzeglo sprzeglo = new Sprzeglo("Sachs", 10, 800);
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("ZF", 50, 3000, 5, sprzeglo);
@@ -14,7 +14,7 @@ public class SkrzyniaBiegowTest
     }
 
     @Test
-    public void zmianaBieguZeSprzeglem()
+    public void zmianaBieguZeSprzeglem() throws Exception
     {
         Sprzeglo sprzeglo = new Sprzeglo("Sachs", 10, 800);
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("ZF", 50, 3000, 5, sprzeglo);
@@ -28,7 +28,7 @@ public class SkrzyniaBiegowTest
     }
 
     @Test
-    public void biegNieWychodziPozaZakres()
+    public void biegNieWychodziPozaZakres() throws Exception
     {
         Sprzeglo sprzeglo = new Sprzeglo("Sachs", 10, 800);
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("ZF", 50, 3000, 3, sprzeglo);

@@ -19,12 +19,20 @@ public class Main
         Sprzeglo sprzeglo = new Sprzeglo("Sachs", 10, 800);
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("ZF", 50, 3000, 5, sprzeglo);
 
-        sprzeglo.wcisnij();
-        skrzynia.zwiekszBieg();
-        sprzeglo.zwolnij();
-        System.out.println("Bieg: " + skrzynia.getAktBieg());
+        // poprawna zmiana biegu (ze sprzeglem)
+        try
+        {
+            sprzeglo.wcisnij();
+            skrzynia.zwiekszBieg();
+            sprzeglo.zwolnij();
+            System.out.println("Bieg: " + skrzynia.getAktBieg());
+        }
+        catch (Exception e)
+        {
+            System.out.println("Wyjatek: " + e.getMessage());
+        }
 
-        // wyjatek
+        // wyjatek - zmiana biegu BEZ sprzegla
         try
         {
             skrzynia.zwiekszBieg();
